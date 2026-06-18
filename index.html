@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YMIR Damage Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-ornament">
+        <h1>YMIR Damage Calculator</h1>
+      </div>
+      <p>Calculadora de dano JvJ — baseada na planilha V0.0</p>
+    </header>
+
+    <form id="calculator" onsubmit="return false;">
+      <div class="main-grid">
+        <section class="panel attacker-panel">
+          <div class="panel-header attacker">
+            <div class="panel-icon attacker">⚔</div>
+            <h2>Status do Atacante</h2>
+          </div>
+          <div class="panel-body" id="attackerStats"></div>
+        </section>
+
+        <section class="center-panel">
+          <div class="skill-box">
+            <h3>Multiplicador da Skill</h3>
+            <p class="skill-hint">Preencha com o multiplicador da skill testada</p>
+            <input type="number" id="skillMultiplier" step="0.01" value="6.76">
+          </div>
+
+          <div class="derived-box">
+            <h3>Totais Derivados</h3>
+            <div id="derivedTotals"></div>
+          </div>
+
+          <div class="actions-box">
+            <h3>Ações</h3>
+            <button type="button" class="btn-reset" id="resetBtn">Restaurar Padrões</button>
+          </div>
+        </section>
+
+        <section class="panel defender-panel">
+          <div class="panel-header defender">
+            <div class="panel-icon defender">🛡</div>
+            <h2>Status do Defensor</h2>
+          </div>
+          <div class="panel-body" id="defenderStats"></div>
+        </section>
+      </div>
+
+      <section class="results-section">
+        <div class="results-header">
+          <h2>Resultados de Dano</h2>
+          <div class="multiplier-badge">
+            Stack de Multiplicadores: <strong id="multiplierStack">—</strong>
+          </div>
+        </div>
+        <div class="results-grid" id="resultsGrid"></div>
+      </section>
+    </form>
+
+    <footer class="footer">
+      YMIR Damage Calculator V0.0 — Não oficial
+    </footer>
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
